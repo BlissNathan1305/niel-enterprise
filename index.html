@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Niel Enterprise | Premium Industrial & Consumer Manufacturing</title>
+    <meta name="description" content="The Niel Enterprise is a premier global conglomerate specializing in the advanced manufacture of precision glass, magnetic components, heavy steel, premium denim jeans, and organic agricultural fertilizers.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0F172A;
+            --primary-light: #1E293B;
+            --accent-gold: #C5A880;
+            --text-dark: #1E293B;
+            --text-muted: #64748B;
+            --bg-light: #FAFAF9;
+            --bg-card: #FFFFFF;
+            --border-color: #E2E8F0;
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header / Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: rgba(250, 250, 249, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.5);
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.25rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            letter-spacing: -0.5px;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo span {
+            color: var(--accent-gold);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-gold);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-gold);
+        }
+
+        .cta-btn {
+            background-color: var(--primary);
+            color: #FFFFFF !important;
+            padding: 0.6rem 1.25rem;
+            border-radius: 4px;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .cta-btn:hover {
+            background-color: var(--accent-gold);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 10rem 2rem 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background-color: rgba(197, 168, 128, 0.12);
+            color: #A37F55;
+            padding: 0.35rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+            color: var(--primary);
+            max-width: 900px;
+            margin: 0 auto 1.5rem auto;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            max-width: 650px;
+            margin: 0 auto 2.5rem auto;
+        }
+
+        .hero-btns {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: #FFFFFF;
+            padding: 0.9rem 2rem;
+            border-radius: 4px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            border: 1px solid var(--primary);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-gold);
+            border-color: var(--accent-gold);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(197, 168, 128, 0.2);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--primary);
+            padding: 0.9rem 2rem;
+            border-radius: 4px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            border: 1px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(15, 23, 42, 0.04);
+            transform: translateY(-3px);
+        }
+
+        /* Sectors Section (Tabs & Showcase) */
+        .sectors-section {
+            padding: 6rem 2rem;
+            background-color: #FFFFFF;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 4rem auto;
+        }
+
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        /* Sector Tabs */
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-bottom: 3.5rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background-color: var(--bg-light);
+            border: 1px solid var(--border-color);
+            padding: 0.8rem 1.5rem;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: var(--transition);
+            color: var(--text-dark);
+        }
+
+        .tab-btn:hover {
+            border-color: var(--accent-gold);
+            color: var(--accent-gold);
+        }
+
+        .tab-btn.active {
+            background-color: var(--primary);
+            color: #FFFFFF;
+            border-color: var(--primary);
+        }
+
+        /* Product Display Panels */
+        .showcase-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+            min-height: 450px;
+        }
+
+        .showcase-panel {
+            display: none;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 4rem;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .showcase-panel.active {
+            display: grid;
+            opacity: 1;
+        }
+
+        .showcase-image {
+            width: 100%;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            aspect-ratio: 16/9;
+        }
+
+        .showcase-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 6s ease;
+        }
+
+        .showcase-panel:hover .showcase-image img {
+            transform: scale(1.05);
+        }
+
+        .showcase-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .showcase-tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .showcase-content p {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+
+        .specs-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .specs-list li {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .specs-list li::before {
+            content: '✓';
+            color: var(--accent-gold);
+            font-weight: bold;
+        }
+
+        /* Stats Grid */
+        .stats-section {
+            padding: 5rem 2rem;
+            background-color: var(--primary);
+            color: #FFFFFF;
+        }
+
+        .stats-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3rem;
+            text-align: center;
+        }
+
+        .stat-item h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item p {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.7);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* About Section */
+        .about-section {
+            padding: 8rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        .about-quote {
+            border-left: 3px solid var(--accent-gold);
+            padding-left: 1.5rem;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.2rem;
+            color: var(--primary-light);
+            margin: 2rem 0;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .about-card {
+            background-color: #FFFFFF;
+            padding: 2rem;
+            border-radius: 4px;
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .about-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-gold);
+        }
+
+        .about-card h3 {
+            font-size: 1.15rem;
+            margin-bottom: 0.75rem;
+            color: var(--primary);
+        }
+
+        .about-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: #FFFFFF;
+            padding: 5rem 2rem 2rem 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto 4rem auto;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .footer-brand h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .footer-brand p {
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 1.5rem;
+            max-width: 320px;
+            font-size: 0.95rem;
+        }
+
+        .footer-links h4 {
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent-gold);
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links ul li a {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .footer-links ul li a:hover {
+            color: #FFFFFF;
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 0.85rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 968px) {
+            .hero h1 {
+                font-size: 2.75rem;
+            }
+            .showcase-panel {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+            .about-section {
+                grid-template-columns: 1fr;
+                gap: 4rem;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 2.5rem;
+            }
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .nav-links {
+                display: none; /* simple mobile fallback */
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">NIEL<span>.</span></a>
+            <ul class="nav-links">
+                <li><a href="#sectors">Sectors</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#impact">Sustainability</a></li>
+                <li><a href="#contact" class="cta-btn">Get In Touch</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <span class="hero-badge">Conjoint Industrial conglomerate</span>
+        <h1>Synergizing Heavy Industry & Premium Consumer Production</h1>
+        <p>The Niel Enterprise operates across diversified global sectors, delivering top-tier Glass, Magnets, Structural Steel, Premium Denim Jeans, and Organic Bio-Fertilizers.</p>
+        <div class="hero-btns">
+            <a href="#sectors" class="btn-primary">Our Divisions</a>
+            <a href="#about" class="btn-secondary">The Conglomerate</a>
+        </div>
+    </section>
+
+    <!-- Sectors Grid (Tabs based presentation) -->
+    <section id="sectors" class="sectors-section">
+        <div class="section-header">
+            <h2>Our Manufacturing Divisions</h2>
+            <p>We combine advanced engineering protocols with rigorous craft parameters to bring unmatched quality across our five core business sectors.</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchSector(event, 'glass')">Acoustic Glass</button>
+            <button class="tab-btn" onclick="switchSector(event, 'magnet')">Neodymium Magnets</button>
+            <button class="tab-btn" onclick="switchSector(event, 'steel')">Structural Steel</button>
+            <button class="tab-btn" onclick="switchSector(event, 'jeans')">Indigo Denim</button>
+            <button class="tab-btn" onclick="switchSector(event, 'fertilizer')">Bio-Fertilizers</button>
+        </div>
+
+        <div class="showcase-container">
+            <!-- Glass Panel -->
+            <div id="glass" class="showcase-panel active">
+                <div class="showcase-image">
+                    <img src="assets/glass.png" alt="Advanced Glass Plates">
+                </div>
+                <div class="showcase-content">
+                    <span class="showcase-tag">Industrial Materials</span>
+                    <h3>Architectural Glass</h3>
+                    <p>The Niel Enterprise designs and manufactures high-performance architectural and tempered glass solutions. Engineered for premium thermal efficiency, durability, and acoustic insulation in ultra-modern skyscrapers and structural projects.</p>
+                    <ul class="specs-list">
+                        <li>Ultra-low iron raw materials</li>
+                        <li>Superior acoustic dampening</li>
+                        <li>High structural load resistance</li>
+                        <li>Solar control coatings</li>
+                    </ul>
+                    <a href="#contact" class="btn-primary">Request Materials Specs</a>
+                </div>
+            </div>
+
+            <!-- Magnet Panel -->
+            <div id="magnet" class="showcase-panel">
+                <div class="showcase-image">
+                    <img src="assets/magnet.png" alt="High Grade Industrial Magnet">
+                </div>
+                <div class="showcase-content">
+                    <span class="showcase-tag">Advanced Electronics</span>
+                    <h3>Permanent Magnets</h3>
+                    <p>Powering tomorrow's renewable systems and electronics. Our magnets division processes ultra-high density neodymium (NdFeB) and samarium-cobalt alloys designed to perform in electric drivetrains, medical tech, and space exploration.</p>
+                    <ul class="specs-list">
+                        <li>High magnetic coercivity</li>
+                        <li>Thermal resistance up to 220°C</li>
+                        <li>Anti-corrosion plating</li>
+                        <li>Custom industrial profiles</li>
+                    </ul>
+                    <a href="#contact" class="btn-primary">Configure Components</a>
+                </div>
+            </div>
+
+            <!-- Steel Panel -->
+            <div id="steel" class="showcase-panel">
+                <div class="showcase-image">
+                    <img src="assets/steel.png" alt="Precision Cast Structural Steel">
+                </div>
+                <div class="showcase-content">
+                    <span class="showcase-tag">Heavy Infrastructure</span>
+                    <h3>Reinforced Steel</h3>
+                    <p>Architecting foundations that stand the test of centuries. From high-tensile structural beams to specialized alloy rebar, Niel Steel is smelted through clean-electric processes to ensure superior seismic and tensile strength profiles.</p>
+                    <ul class="specs-list">
+                        <li>EAF clean-electric smelting</li>
+                        <li>Enhanced seismic resistance</li>
+                        <li>Custom custom-cut configurations</li>
+                        <li>ASTM/EN quality certified</li>
+                    </ul>
+                    <a href="#contact" class="btn-primary">Quote Steel Supply</a>
+                </div>
+            </div>
+
+            <!-- Jeans Panel -->
+            <div id="jeans" class="showcase-panel">
+                <div class="showcase-image">
+                    <img src="assets/jeans.png" alt="Premium Raw Indigo Denim">
+                </div>
+                <div class="showcase-content">
+                    <span class="showcase-tag">Consumer Apparel</span>
+                    <h3>Selvedge Denim</h3>
+                    <p>Merging industrial resilience with exquisite styling. Niel Denim produces premium, heavyweight selvedge jeans from raw indigo cotton. Hand-stitched with reinforced hardware to create denim that shapes and custom-fits uniquely over years of wear.</p>
+                    <ul class="specs-list">
+                        <li>100% long-staple organic cotton</li>
+                        <li>Natural indigo vat dyed</li>
+                        <li>Heavyweight 14.5oz loom state</li>
+                        <li>Reinforced solid brass rivets</li>
+                    </ul>
+                    <a href="#contact" class="btn-primary">Browse Lookbook</a>
+                </div>
+            </div>
+
+            <!-- Fertilizer Panel -->
+            <div id="fertilizer" class="showcase-panel">
+                <div class="showcase-image">
+                    <img src="assets/fertilizer.png" alt="Modern Organic Agriculture Fields">
+                </div>
+                <div class="showcase-content">
+                    <span class="showcase-tag">Agritech & Bioscience</span>
+                    <h3>Bio-Active Fertilizers</h3>
+                    <p>Restoring ecosystem balance while optimizing crop yields. Niel Agriculture researches and yields advanced slow-release bio-fertilizers. Rich in organic humates, natural minerals, and beneficial microbial strains to cultivate healthy, high-yield soil.</p>
+                    <ul class="specs-list">
+                        <li>Carbon-negative microbial blends</li>
+                        <li>Slow-release trace minerals</li>
+                        <li>Optimized water retention profiles</li>
+                        <li>certified safe for organic farming</li>
+                    </ul>
+                    <a href="#contact" class="btn-primary">Consult Agronomist</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section id="impact" class="stats-section">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h4>50+</h4>
+                <p>Exporting Countries</p>
+            </div>
+            <div class="stat-item">
+                <h4>100%</h4>
+                <p>Traceable Supply Chain</p>
+            </div>
+            <div class="stat-item">
+                <h4>15M+</h4>
+                <p>Tons Annual Steel Yield</p>
+            </div>
+            <div class="stat-item">
+                <h4>0.00%</h4>
+                <p>Apparel Water Waste Target</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="about-text">
+            <h2>The Conjoint Blueprint</h2>
+            <p>At The Niel Enterprise, we believe that diverse industrial disciplines inform and elevate one another. Our materials research in heavy steel helps innovate custom magnets, while our agriforestry and textile operations feed directly into our strict environmental standard cycles.</p>
+            <p>Our decentralized divisional operations share unified business principles: unmatched build quality, resource circularity, and technical leadership.</p>
+            <div class="about-quote">
+                "Precision is not simply an engineering metric; it is an organizational ethos that shapes everything from a single magnetic particle to the stitching of raw denim."
+            </div>
+        </div>
+        <div class="about-grid">
+            <div class="about-card">
+                <h3>Circular Engineering</h3>
+                <p>We redirect waste heat from our high-temp steel furnaces to fuel local bio-agriculture drying cycles.</p>
+            </div>
+            <div class="about-card">
+                <h3>Global Trade Network</h3>
+                <p>Equipped with state-of-the-art seaport terminals, ensuring uninterrupted bulk logistics and shipping across five continents.</p>
+            </div>
+            <div class="about-card">
+                <h3>Technical Leadership</h3>
+                <p>Over 14 research and testing laboratories globally to push quality parameters across all five business sectors.</p>
+            </div>
+            <div class="about-card">
+                <h3>Clean Ecosystems</h3>
+                <p>Investing heavily in closed-loop water treatment and carbon extraction to safeguard agricultural communities.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>THE NIEL ENTERPRISE</h3>
+                <p>Forging high-performance industrial components, premium agricultural soils, and sophisticated consumer apparel.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Manufacturing Sectors</h4>
+                <ul>
+                    <li><a href="#sectors" onclick="switchSector(null, 'glass')">Architectural Glass</a></li>
+                    <li><a href="#sectors" onclick="switchSector(null, 'magnet')">Neodymium Magnets</a></li>
+                    <li><a href="#sectors" onclick="switchSector(null, 'steel')">Alloy Structural Steel</a></li>
+                    <li><a href="#sectors" onclick="switchSector(null, 'jeans')">Premium Selvedge Denim</a></li>
+                    <li><a href="#sectors" onclick="switchSector(null, 'fertilizer')">Slow-Release Bio-Fertilizers</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Inquiries</h4>
+                <ul>
+                    <li><a href="mailto:inquiries@nielenterprise.com">inquiries@nielenterprise.com</a></li>
+                    <li><a href="tel:+15551028345">Global Headquarters: +1 (555) 102-8345</a></li>
+                    <li><a href="#">Technical Documentation Portal</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 The Niel Enterprise Conglomerate. All rights reserved.</p>
+            <p>Constructing Tomorrow, Fabricating Excellence.</p>
+        </div>
+    </footer>
+
+    <script>
+        function switchSector(event, sectorId) {
+            // Remove active classes from all buttons
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            // Remove active classes from all panels
+            const panels = document.querySelectorAll('.showcase-panel');
+            panels.forEach(panel => {
+                panel.classList.remove('active');
+            });
+
+            // Add active to selected button
+            if (event) {
+                event.target.classList.add('active');
+            } else {
+                // Find matching button based on sectorId
+                const matchingBtn = Array.from(buttons).find(btn => btn.textContent.toLowerCase().includes(sectorId.substring(0,3)));
+                if (matchingBtn) matchingBtn.classList.add('active');
+            }
+
+            // Show and fade in selected panel
+            const activePanel = document.getElementById(sectorId);
+            activePanel.classList.add('active');
+            setTimeout(() => {
+                activePanel.style.opacity = '1';
+            }, 50);
+        }
+    </script>
+</body>
+</html>
